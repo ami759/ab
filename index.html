@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>آبی‌شاپ | AbiShop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Vazirmatn', sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="text-xl font-extrabold text-blue-600">آبی‌شاپ</span>
+        <span class="text-xs text-slate-400 font-medium hidden sm:inline">AbiShop</span>
+      </div>
+      <div class="hidden md:flex flex-1 max-w-md">
+        <input id="searchDesktop" type="search" placeholder="جستجو در محصولات..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+      </div>
+      <button id="openCartBtn" type="button" class="relative inline-flex items-center gap-2 rounded-xl bg-blue-600 text-white px-3.5 py-2 text-sm font-medium hover:bg-blue-700 transition">
+        <span>سبد خرید</span>
+        <span id="cartCount" class="inline-flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-white text-blue-700 text-xs font-bold">۰</span>
+      </button>
+    </div>
+    <div class="md:hidden px-4 pb-2.5">
+      <input id="searchMobile" type="search" placeholder="جستجو در محصولات..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+    </div>
+    <nav class="border-t border-slate-100 bg-white">
+      <div class="max-w-7xl mx-auto px-4 flex items-center gap-5 overflow-x-auto no-scrollbar py-2.5 text-sm font-medium text-slate-700">
+        <button data-brand="all" class="nav-filter whitespace-nowrap text-blue-600 font-bold">موبایل</button>
+        <button data-brand="all" class="nav-filter whitespace-nowrap hover:text-blue-600">پرفروش‌ترین‌ها</button>
+        <button data-brand="apple" class="nav-filter whitespace-nowrap hover:text-blue-600">گوشی اپل</button>
+        <button data-brand="samsung" class="nav-filter whitespace-nowrap hover:text-blue-600">گوشی سامسونگ</button>
+        <a href="#about" class="whitespace-nowrap hover:text-blue-600">درباره ما</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="bg-gradient-to-l from-blue-700 via-blue-600 to-sky-500 text-white">
+    <div class="max-w-7xl mx-auto px-4 py-10 flex items-center justify-between gap-6">
+      <div class="space-y-3 max-w-xl">
+        <span class="inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-medium">گارانتی رسمی و تحویل سریع</span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold leading-snug">جدیدترین پرچم‌داران موبایل در آبی‌شاپ</h1>
+        <p class="text-sm sm:text-base text-blue-50">انتخاب رنگ، مقایسه قیمت و خرید مستقیم با سبد خرید کشویی.</p>
+        <a href="#productsSection" class="inline-block rounded-xl bg-white text-blue-700 font-bold px-5 py-2.5 text-sm hover:bg-blue-50 transition">مشاهده محصولات</a>
+      </div>
+      <div class="hidden md:block shrink-0" aria-hidden="true">
+        <svg class="w-28 h-28 text-white/80" viewBox="0 0 64 64" fill="none">
+          <rect x="18" y="6" width="28" height="52" rx="6" stroke="currentColor" stroke-width="3" />
+          <circle cx="32" cy="50" r="2.5" fill="currentColor" />
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <main id="productsSection" class="max-w-7xl w-full mx-auto px-4 py-8 flex-1">
+    <div class="lg:hidden mb-4">
+      <button id="toggleFilterBtn" type="button" class="w-full flex items-center justify-between rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-bold">
+        <span>فیلترها و مرتب‌سازی</span>
+        <span id="filterChevron">▾</span>
+      </button>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <aside id="filterPanel" class="hidden lg:block lg:col-span-3 lg:sticky lg:top-28 rounded-2xl border border-slate-200 bg-white p-4 space-y-5">
+        <div class="flex items-center justify-between">
+          <h2 class="font-bold text-sm">فیلترها</h2>
+          <button id="resetFiltersBtn" type="button" class="text-xs text-blue-600 hover:underline">پاک کردن</button>
+        </div>
+        <div class="space-y-2 text-sm">
+          <p class="font-medium text-slate-700">برند</p>
+          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="brand" value="all" checked /> همه برندها</label>
+          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="brand" value="apple" /> اپل (Apple)</label>
+          <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="brand" value="samsung" /> سامسونگ (Samsung)</label>
+        </div>
+        <div class="space-y-1.5 text-sm">
+          <label for="sortSelect" class="font-medium text-slate-700 block">مرتب‌سازی</label>
+          <select id="sortSelect" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
+            <option value="default">پیش‌فرض</option>
+            <option value="price-asc">ارزان‌ترین</option>
+            <option value="price-desc">گران‌ترین</option>
+            <option value="discount-desc">بیشترین تخفیف</option>
+          </select>
+        </div>
+        <label class="flex items-center gap-2 text-sm cursor-pointer">
+          <input id="inStockOnly" type="checkbox" class="rounded" />
+          <span>فقط کالاهای موجود</span>
+        </label>
+      </aside>
+
+      <section class="lg:col-span-9">
+        <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-5"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="cartBackdrop" class="fixed inset-0 bg-slate-900/50 z-40 hidden"></div>
+  <aside id="cartDrawer" class="fixed top-0 left-0 h-[100dvh] w-full sm:max-w-md bg-white z-50 shadow-2xl transform -translate-x-full transition-transform duration-200 flex flex-col">
+    <div class="p-4 border-b border-slate-200 flex items-center justify-between">
+      <h2 class="font-bold text-base">سبد خرید</h2>
+      <button id="closeCartBtn" type="button" class="rounded-lg border border-slate-200 px-2.5 py-1 text-sm">بستن</button>
+    </div>
+    <div id="cartItems" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+    <div class="p-4 border-t border-slate-200 space-y-3 bg-slate-50">
+      <div class="flex items-center justify-between text-sm font-bold">
+        <span>جمع کل:</span>
+        <span id="cartTotal">۰ تومان</span>
+      </div>
+      <button id="checkoutBtn" type="button" class="w-full rounded-xl bg-blue-600 text-white py-3 text-sm font-bold hover:bg-blue-700 transition">تکمیل خرید و پرداخت</button>
+    </div>
+  </aside>
+
+  <div id="toast" class="fixed bottom-5 left-1/2 sm:left-auto sm:right-5 -translate-x-1/2 sm:translate-x-0 z-50 bg-slate-900 text-white text-sm px-4 py-2.5 rounded-xl shadow-lg hidden"></div>
+
+  <footer id="about" class="bg-slate-900 text-slate-300 mt-12">
+    <div class="max-w-7xl mx-auto px-4 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm">
+      <div>
+        <p class="font-bold text-white text-base">آبی‌شاپ (AbiShop)</p>
+        <p class="text-slate-400 mt-1">فروشگاه تخصصی گوشی‌های هوشمند با ضمانت اصالت کالا.</p>
+      </div>
+      <p class="text-slate-400">support@abishop.example</p>
+    </div>
+  </footer>
+
+  <script>
+    const PRODUCTS = [
+      {
+        id: 's25',
+        title: 'گوشی موبایل سامسونگ مدل Galaxy S25 Ultra (s25)',
+        brand: 'samsung',
+        price: 460000000,
+        oldPrice: 485000000,
+        discount: 5,
+        rating: 4.9,
+        seller: 'آبی‌شاپ رسمی',
+        description: 'پرچم‌دار قدرتمند سامسونگ با بدنه تیتانیومی، صفحه نمایش Dynamic AMOLED 2X و دوربین حرفه‌ای.',
+        inStock: true,
+        image: './images/Samsung-Galaxy-s25-ultra-1tb-16gb-ram-Titanium-Whitesilver.jpg',
+        colors: [
+          { name: 'نقره‌ای تیتانیوم', hex: '#e2e8f0' },
+          { name: 'مشکی تیتانیوم', hex: '#1e293b' }
+        ]
+      },
+      {
+        id: 's26',
+        title: 'گوشی موبایل سامسونگ مدل Galaxy S26 Ultra (s26)',
+        brand: 'samsung',
+        price: 510000000,
+        oldPrice: 540000000,
+        discount: 6,
+        rating: 5.0,
+        seller: 'آبی‌شاپ رسمی',
+        description: 'نسل جدید پرچم‌دار سامسونگ با قلم S Pen یکپارچه، پردازنده نسل جدید و هوش مصنوعی پیشرفته.',
+        inStock: true,
+        image: './images/samsung-galaxy-s26-ultra-19.webp',
+        colors: [
+          { name: 'مشکی تیتانیوم', hex: '#1e293b' },
+          { name: 'نقره‌ای', hex: '#cbd5e1' }
+        ]
+      },
+      {
+        id: 'ip13',
+        title: 'گوشی موبایل اپل مدل iPhone 13 CH',
+        brand: 'apple',
+        price: 92000000,
+        oldPrice: 98000000,
+        discount: 6,
+        rating: 4.8,
+        seller: 'آبی‌شاپ رسمی',
+        description: 'گوشی محبوب اپل با تراشه A15 Bionic، نمایشگر Super Retina XDR و دوربین دوگانه باکیفیت.',
+        inStock: true,
+        image: './images/280x280.webp',
+        colors: [
+          { name: 'سبز آلپاین', hex: '#3f594c' },
+          { name: 'مشکی میدنایت', hex: '#1f2937' }
+        ]
+      }
+    ];
+
+    const state = {
+      brand: 'all',
+      sort: 'default',
+      inStockOnly: false,
+      search: '',
+      selectedColors: {},
+      cart: []
+    };
+
+    const toFa = (n) => new Intl.NumberFormat('fa-IR').format(n);
+    const showToast = (msg) => {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 2400);
+    };
+
+    function renderProducts() {
+      const grid = document.getElementById('productsGrid');
+      let list = PRODUCTS.filter((p) => {
+        if (state.brand !== 'all' && p.brand !== state.brand) return false;
+        if (state.inStockOnly && !p.inStock) return false;
+        if (state.search.trim()) {
+          const q = state.search.trim().toLowerCase();
+          if (!p.title.toLowerCase().includes(q) && !p.description.toLowerCase().includes(q)) return false;
+        }
+        return true;
+      });
+      if (state.sort === 'price-asc') list.sort((a, b) => a.price - b.price);
+      if (state.sort === 'price-desc') list.sort((a, b) => b.price - a.price);
+      if (state.sort === 'discount-desc') list.sort((a, b) => b.discount - a.discount);
+
+      grid.innerHTML = list.map((p) => {
+        const chosen = state.selectedColors[p.id] || '';
+        return `
+          <article class="rounded-2xl border border-slate-200 bg-white p-4 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="relative aspect-square rounded-xl bg-white border border-slate-100 flex items-center justify-center p-3 overflow-hidden">
+                <span class="absolute top-2 right-2 rounded-lg bg-rose-600 text-white text-xs font-bold px-2 py-0.5">${toFa(p.discount)}٪</span>
+                <img src="${p.image}" alt="${p.title}" class="max-h-full max-w-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+                <div class="hidden text-xs text-slate-400 text-center">فایل تصویر در پوشه images/ قرار گیرد</div>
+              </div>
+              <div class="flex items-center justify-between text-xs text-slate-500">
+                <span>${p.seller}</span>
+                <span>★ ${toFa(p.rating)}</span>
+              </div>
+              <h3 class="font-bold text-sm sm:text-base leading-snug">${p.title}</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">${p.description}</p>
+              <div class="space-y-1.5">
+                <p class="text-xs font-medium text-slate-700">انتخاب رنگ (اجباری):</p>
+                <div class="flex flex-wrap gap-2">
+                  ${p.colors.map((c) => `
+                    <button type="button" data-pid="${p.id}" data-color="${c.name}" class="color-btn inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs ${chosen === c.name ? 'border-blue-600 bg-blue-50 font-bold text-blue-700' : 'border-slate-200 text-slate-700'}">
+                      <span class="w-3 h-3 rounded-full border border-slate-300" style="background:${c.hex}"></span>
+                      ${c.name}
+                    </button>
+                  `).join('')}
+                </div>
+                <p id="err-${p.id}" class="text-xs text-rose-600 hidden">لطفاً ابتدا رنگ گوشی را انتخاب کنید.</p>
+              </div>
+            </div>
+            <div class="pt-3 border-t border-slate-100 space-y-2.5">
+              <div class="flex items-baseline justify-between">
+                <span class="text-xs text-slate-400 line-through">${toFa(p.oldPrice)} تومان</span>
+                <span class="text-base font-extrabold text-slate-900">${toFa(p.price)} تومان</span>
+              </div>
+              <button type="button" data-add="${p.id}" class="add-btn w-full rounded-xl bg-blue-600 text-white py-2.5 text-sm font-bold hover:bg-blue-700 transition">افزودن به سبد خرید</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cartItems');
+      const countEl = document.getElementById('cartCount');
+      const totalEl = document.getElementById('cartTotal');
+      const totalQty = state.cart.reduce((s, i) => s + i.qty, 0);
+      const totalPrice = state.cart.reduce((s, i) => s + i.qty * i.price, 0);
+      countEl.textContent = toFa(totalQty);
+      totalEl.textContent = `${toFa(totalPrice)} تومان`;
+
+      if (!state.cart.length) {
+        container.innerHTML = '<p class="text-sm text-slate-500 text-center py-10">سبد خرید شما خالی است.</p>';
+        return;
+      }
+      container.innerHTML = state.cart.map((item, idx) => `
+        <div class="rounded-xl border border-slate-200 p-3 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <p class="text-sm font-bold truncate">${item.title}</p>
+            <p class="text-xs text-slate-500">رنگ: ${item.color}</p>
+            <p class="text-xs font-medium text-blue-700 mt-0.5">${toFa(item.price * item.qty)} تومان</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" data-dec="${idx}" class="w-7 h-7 rounded-lg border border-slate-300 font-bold">-</button>
+            <span class="w-6 text-center text-sm font-bold">${toFa(item.qty)}</span>
+            <button type="button" data-inc="${idx}" class="w-7 h-7 rounded-lg border border-slate-300 font-bold">+</button>
+            <button type="button" data-del="${idx}" class="mr-1 text-xs text-rose-600 font-medium">حذف</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    const cartDrawer = document.getElementById('cartDrawer');
+    const cartBackdrop = document.getElementById('cartBackdrop');
+    const setCartOpen = (open) => {
+      cartDrawer.classList.toggle('-translate-x-full', !open);
+      cartBackdrop.classList.toggle('hidden', !open);
+      document.body.classList.toggle('overflow-hidden', open);
+    };
+
+    document.getElementById('openCartBtn').addEventListener('click', () => setCartOpen(true));
+    document.getElementById('closeCartBtn').addEventListener('click', () => setCartOpen(false));
+    cartBackdrop.addEventListener('click', () => setCartOpen(false));
+
+    document.getElementById('toggleFilterBtn').addEventListener('click', () => {
+      const panel = document.getElementById('filterPanel');
+      panel.classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('input[name="brand"]').forEach((r) => r.addEventListener('change', (e) => {
+      state.brand = e.target.value;
+      renderProducts();
+    }));
+    document.querySelectorAll('.nav-filter').forEach((b) => b.addEventListener('click', () => {
+      state.brand = b.dataset.brand;
+      document.querySelectorAll('input[name="brand"]').forEach((r) => r.checked = r.value === state.brand);
+      renderProducts();
+    }));
+    document.getElementById('sortSelect').addEventListener('change', (e) => { state.sort = e.target.value; renderProducts(); });
+    document.getElementById('inStockOnly').addEventListener('change', (e) => { state.inStockOnly = e.target.checked; renderProducts(); });
+    document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+      state.brand = 'all'; state.sort = 'default'; state.inStockOnly = false; state.search = '';
+      document.querySelector('input[name="brand"][value="all"]').checked = true;
+      document.getElementById('sortSelect').value = 'default';
+      document.getElementById('inStockOnly').checked = false;
+      document.getElementById('searchDesktop').value = '';
+      document.getElementById('searchMobile').value = '';
+      renderProducts();
+    });
+    ['searchDesktop', 'searchMobile'].forEach((id) => document.getElementById(id).addEventListener('input', (e) => {
+      state.search = e.target.value;
+      renderProducts();
+    }));
+
+    document.getElementById('productsGrid').addEventListener('click', (e) => {
+      const colorBtn = e.target.closest('.color-btn');
+      if (colorBtn) {
+        const { pid, color } = colorBtn.dataset;
+        state.selectedColors[pid] = color;
+        document.getElementById(`err-${pid}`).classList.add('hidden');
+        renderProducts();
+        return;
+      }
+      const addBtn = e.target.closest('.add-btn');
+      if (addBtn) {
+        const pid = addBtn.dataset.add;
+        const product = PRODUCTS.find((p) => p.id === pid);
+        const color = state.selectedColors[pid];
+        if (!color) {
+          document.getElementById(`err-${pid}`).classList.remove('hidden');
+          return;
+        }
+        const existing = state.cart.find((i) => i.id === pid && i.color === color);
+        if (existing) existing.qty += 1;
+        else state.cart.push({ id: pid, title: product.title, price: product.price, color, qty: 1 });
+        renderCart();
+        showToast('به سبد خرید اضافه شد.');
+      }
+    });
+
+    document.getElementById('cartItems').addEventListener('click', (e) => {
+      const inc = e.target.dataset.inc;
+      const dec = e.target.dataset.dec;
+      const del = e.target.dataset.del;
+      if (inc !== undefined) state.cart[inc].qty += 1;
+      if (dec !== undefined) {
+        state.cart[dec].qty -= 1;
+        if (state.cart[dec].qty <= 0) state.cart.splice(dec, 1);
+      }
+      if (del !== undefined) state.cart.splice(del, 1);
+      renderCart();
+    });
+
+    document.getElementById('checkoutBtn').addEventListener('click', () => {
+      if (!state.cart.length) return showToast('سبد خرید خالی است.');
+      showToast('سفارش شما ثبت شد.');
+    });
+
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
